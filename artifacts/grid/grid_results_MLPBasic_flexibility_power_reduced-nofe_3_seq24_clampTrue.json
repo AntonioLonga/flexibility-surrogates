@@ -1,0 +1,87 @@
+{
+  "model_type": "MLPBasic",
+  "tag": "MLPBasic_flexibility_power_reduced-nofe_3_seq24_clampTrue",
+  "cfg": {
+    "batch_size": 64,
+    "num_epochs": 2500,
+    "lr": 0.001,
+    "early_stop_patience": 50,
+    "clamp_spp": true,
+    "dropout": 0.3,
+    "conv_type": "gine",
+    "readout_fun": "mean",
+    "batch_norm": true,
+    "model_type": "MLPBasic",
+    "mlp_layers": 3,
+    "num_gnn_layers": null,
+    "hidden_dim": 128,
+    "seq_len": 24,
+    "node_feat_set": "reduced-nofe",
+    "target_key": "flexibility_power",
+    "data_dir": "../datasets/output_optiflexMC_networkReduced_flexibilityDefault_baselineIncluded/",
+    "use_flexibility": true,
+    "non_zero_weight": 1,
+    "target": "flexibility"
+  },
+  "target": "flexibility",
+  "node_feat_set": "reduced-nofe",
+  "seq_len": 24,
+  "clamp_spp": true,
+  "mean_val": 0.006366279330991563,
+  "std_val": 3.237455606646352e-05,
+  "mean_test": 0.004200007223213713,
+  "std_test": 6.672171025348927e-05,
+  "run_val_losses": [
+    0.006392454329345908,
+    0.006320660002529621,
+    0.006385723661099162
+  ],
+  "run_test_losses": [
+    0.004136705039335149,
+    0.00417105876840651,
+    0.004292257861899478
+  ],
+  "metrics": {
+    "flexibility_power": {
+      "node_mae_mean": 0.12347845981518428,
+      "node_mae_std": 0.0016196091336442714,
+      "node_rmse_mean": 0.38912567496299744,
+      "node_rmse_std": 0.0013035303653353405,
+      "global_r2_mean": 0.4314025640487671,
+      "global_r2_std": 0.011464895237089243,
+      "global_mse_mean": 0.15329400698343912,
+      "global_mse_std": 0.0030909436130204895,
+      "global_corr_mean": 0.6642874961063758,
+      "global_corr_std": 0.005305165659384185
+    }
+  },
+  "metrics_per_run": [
+    {
+      "flexibility_power": {
+        "node_mae": 0.1248677596449852,
+        "node_rmse": 0.3901901841163635,
+        "global_r2": 0.4452076554298401,
+        "global_mse": 0.14957214891910553,
+        "global_corr": 0.671103001075743
+      }
+    },
+    {
+      "flexibility_power": {
+        "node_mae": 0.12120676040649414,
+        "node_rmse": 0.38729000091552734,
+        "global_r2": 0.4318641424179077,
+        "global_mse": 0.15316955745220184,
+        "global_corr": 0.6635961462096127
+      }
+    },
+    {
+      "flexibility_power": {
+        "node_mae": 0.12436085939407349,
+        "node_rmse": 0.38989683985710144,
+        "global_r2": 0.41713589429855347,
+        "global_mse": 0.15714031457901,
+        "global_corr": 0.6581633410337716
+      }
+    }
+  ]
+}

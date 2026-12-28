@@ -1,0 +1,15 @@
+{
+  "model": "FirstEstimate",
+  "target": "flexibility_power",
+  "metrics": {
+    "node_mae": 0.0664632463407132,
+    "node_rmse": 0.2697136654488502,
+    "global_mse": 0.10047813504934311,
+    "global_rmse": 0.31698286239060797,
+    "global_mae": 0.06467507034540176,
+    "global_r2": 0.6273069381713867,
+    "global_corr": 0.8359739425469935
+  },
+  "test_graphs": 418,
+  "active_buses": 581
+}

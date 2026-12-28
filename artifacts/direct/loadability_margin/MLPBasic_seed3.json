@@ -1,0 +1,39 @@
+{
+  "model": "MLPBasic",
+  "target": "loadability_margin",
+  "seed": 3,
+  "cfg": {
+    "batch_size": 64,
+    "num_epochs": 2500,
+    "lr": 0.001,
+    "early_stop_patience": 50,
+    "clamp_spp": true,
+    "dropout": 0.3,
+    "conv_type": "gine",
+    "readout_fun": "mean",
+    "batch_norm": true,
+    "target": "flexibility",
+    "node_feat_set": "full",
+    "seq_len": 24,
+    "hidden_dim": 128,
+    "num_gnn_layers": 2,
+    "target_key": "loadability_margin",
+    "model_type": "MLPBasic",
+    "mlp_layers": 3
+  },
+  "best_val": 0.006769748005483832,
+  "test_loss": 0.006914042734674045,
+  "best_epoch": 313,
+  "training_seconds": 178.38800935191102,
+  "parameters": 33304,
+  "metrics": {
+    "node_mae": 0.2410922795534134,
+    "node_rmse": 0.3651358470801384,
+    "global_mse": 0.13449670374393463,
+    "global_rmse": 0.3667379224240856,
+    "global_mae": 0.23151664435863495,
+    "global_r2": 0.9380677342414856,
+    "global_corr": 0.9694618275204446
+  },
+  "original_metrics_verified": true
+}

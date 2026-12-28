@@ -1,0 +1,15 @@
+{
+  "model": "FirstEstimate",
+  "target": "loadability_margin",
+  "metrics": {
+    "node_mae": 0.36783904702432696,
+    "node_rmse": 0.519405621674753,
+    "global_mse": 0.24615365266799927,
+    "global_rmse": 0.4961387433651995,
+    "global_mae": 0.3380826711654663,
+    "global_r2": 0.8866526484489441,
+    "global_corr": 0.9673340470432293
+  },
+  "test_graphs": 418,
+  "active_buses": 581
+}

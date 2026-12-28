@@ -1,0 +1,32 @@
+{
+  "model": "MLPBasic",
+  "target": "flexibility_power",
+  "seed": 3,
+  "downstream_checkpoint": "/home/antonio/Anto/RSE/RSE/results/paper_accuracy/flexibility_power/models/MLPBasic_seed3.pt",
+  "downstream_sha256": "3e03e555deb6f495feecc72f8157604ae7b4b6715725730e094a84da1e235091",
+  "upstream_checkpoints": {
+    "flexibility_power_fe": "/home/antonio/Anto/RSE/RSE/results/first_estimate_pipeline/upstream/flexibility_power_fe/MLPBasic/models/seed3.pt",
+    "loadability_margin_fe": "/home/antonio/Anto/RSE/RSE/results/first_estimate_pipeline/upstream/loadability_margin_fe/MLPBasic/models/seed3.pt"
+  },
+  "frozen_downstream": true,
+  "original_predictions_verified": true,
+  "computed_fe": {
+    "node_mae": 0.047560093436209906,
+    "node_rmse": 0.1540339366202393,
+    "global_mse": 0.024220863357186317,
+    "global_rmse": 0.15563053478410435,
+    "global_mae": 0.040919091552495956,
+    "global_r2": 0.9101600646972656,
+    "global_corr": 0.9551576787235518
+  },
+  "predicted_fe": {
+    "node_mae": 0.10893743569331785,
+    "node_rmse": 0.37441924226380163,
+    "global_mse": 0.13681857287883759,
+    "global_rmse": 0.3698899469826635,
+    "global_mae": 0.09710460156202316,
+    "global_r2": 0.49251317977905273,
+    "global_corr": 0.7035212430892355
+  },
+  "mse_change": 0.11259770952165127
+}

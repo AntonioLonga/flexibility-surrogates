@@ -1,0 +1,49 @@
+{
+  "model": "GNNOnly",
+  "target": "loadability_margin_fe",
+  "seed": 3,
+  "cfg": {
+    "batch_size": 64,
+    "num_epochs": 2500,
+    "lr": 0.001,
+    "early_stop_patience": 50,
+    "clamp_spp": true,
+    "dropout": 0.3,
+    "conv_type": "gine",
+    "readout_fun": "mean",
+    "batch_norm": true,
+    "target": "flexibility",
+    "node_feat_set": "full-nofe",
+    "seq_len": 24,
+    "hidden_dim": 128,
+    "num_gnn_layers": 2,
+    "mlp_layers": 1,
+    "model_type": "GNNOnly",
+    "target_key": "loadability_margin_fe"
+  },
+  "best_val": 0.009774601552635431,
+  "test_loss": 0.009474080920751606,
+  "best_epoch": 234,
+  "training_seconds": 198.12783032702282,
+  "metrics": {
+    "val": {
+      "node_mae": 0.3234123835961024,
+      "node_rmse": 0.47951325829382296,
+      "global_mse": 0.22815890610218048,
+      "global_rmse": 0.47765982257479067,
+      "global_mae": 0.2973736524581909,
+      "global_r2": 0.8918507099151611,
+      "global_corr": 0.9454852453246103
+    },
+    "test": {
+      "node_mae": 0.32251349331871154,
+      "node_rmse": 0.45694421712429295,
+      "global_mse": 0.2109522819519043,
+      "global_rmse": 0.4592954190408438,
+      "global_mae": 0.2928999066352844,
+      "global_r2": 0.9039771556854248,
+      "global_corr": 0.9516748085643025
+    }
+  },
+  "checkpoint_reload_verified": true
+}

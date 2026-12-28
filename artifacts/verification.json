@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "environment": {
+    "python": "3.11.16",
+    "torch": "2.8.0+cu128",
+    "pyg": "2.6.1",
+    "device": "cpu"
+  },
+  "source_sha256": {
+    "__init__.py": "b2dd65be3333637cda496548accc967d7273f4fcc758980aa6e5e07dc9c19cea",
+    "benchmark.py": "f2e8aa060a301341858f2176fa5bb1d3580be2ed7cc1dde09fc940be3f5d10fb",
+    "data.py": "350564152b3f740223fdd6caba12478fd850aa61ec6613ba39b944229284eb9d",
+    "experiments.py": "a58b3250beecb8e724b27f6281f1d2b29fe49bcf77f7f7652d7a4e7f8c4d32b6",
+    "models.py": "e175100ce98f13d7128cb94ce14e0ac42b0a3fbc998d41fc722fe040fca8a853",
+    "physical.py": "5cfb2291c2719a5aa3846f92d334c44a43b04d7d3e2fd036e27856b773d10a57",
+    "plots.py": "048cd149c436d0b1bf4cb8e4d1e6fe31718dc3e71f41d09c541f655fae9d34ce",
+    "results.py": "c8713edd86bf16048fc511ec48b94cfa42b60994bf88e2840cc0f4961af5b9f1",
+    "training.py": "8638b10c8ad17a15cb876e492919078a1cf55e543bc753449946ab8306820902"
+  },
+  "notebooks": {
+    "01_accuracy.ipynb": {
+      "executed_code_cells": 5,
+      "errors": 0,
+      "isolated_copy": true
+    },
+    "02_features_and_horizon.ipynb": {
+      "executed_code_cells": 4,
+      "errors": 0,
+      "isolated_copy": true
+    },
+    "03_first_estimate_cascade.ipynb": {
+      "executed_code_cells": 5,
+      "errors": 0,
+      "isolated_copy": true
+    },
+    "04_runtime.ipynb": {
+      "executed_code_cells": 4,
+      "errors": 0,
+      "isolated_copy": true
+    }
+  },
+  "checks": {
+    "exact_original_daily_features_graphs": 2780,
+    "other_feature_layouts_and_hourly_samples": "all feature sets and both horizons, every 80th graph and all networks with >100 buses",
+    "exact_original_initialization_gradients_and_training": "MLP/GNN, 1/24 hours; two epochs per restart, three accepted restarts",
+    "checkpoint_inference_on_all_test_graphs": {
+      "direct": 12,
+      "upstream": 12,
+      "frozen_cascade_model_seed_pairs": 6
+    },
+    "unit_tests": 7,
+    "execution_smoke": "One epoch per restart: both models, both direct/upstream targets, frozen cascade; hourly grid on flexibility/base inputs; checkpoint reload; resume and changed-settings rejection",
+    "neural_benchmark_smoke": "All 12 cases, CPU batch sizes 1 and 64, one timing repetition; all 418 test graphs. Smoke times are not scientific reference results.",
+    "physical_smoke": "CPLEX, one test network, FE and full MC100; optimal; profiles, objective and curtailment match original labels"
+  },
+  "limits": "No full 2500-epoch retraining or new full 418-network physical benchmark was run. Figures use verified supplied artifacts. Training/hardware variation and PDF discrepancies remain documented."
+}

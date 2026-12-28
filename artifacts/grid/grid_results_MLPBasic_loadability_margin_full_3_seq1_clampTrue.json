@@ -1,0 +1,87 @@
+{
+  "model_type": "MLPBasic",
+  "tag": "MLPBasic_loadability_margin_full_3_seq1_clampTrue",
+  "cfg": {
+    "batch_size": 64,
+    "num_epochs": 2500,
+    "lr": 0.001,
+    "early_stop_patience": 50,
+    "clamp_spp": true,
+    "dropout": 0.3,
+    "conv_type": "gine",
+    "readout_fun": "mean",
+    "batch_norm": true,
+    "model_type": "MLPBasic",
+    "mlp_layers": 3,
+    "num_gnn_layers": null,
+    "hidden_dim": 128,
+    "seq_len": 1,
+    "node_feat_set": "full",
+    "target_key": "loadability_margin",
+    "data_dir": "../datasets/output_optiflexMC_networkReduced_flexibilityDefault_baselineIncluded/",
+    "use_flexibility": true,
+    "non_zero_weight": 1,
+    "target": "flexibility"
+  },
+  "target": "flexibility",
+  "node_feat_set": "full",
+  "seq_len": 1,
+  "clamp_spp": true,
+  "mean_val": 0.0039623231534854034,
+  "std_val": 1.9748858288045007e-05,
+  "mean_test": 0.00397557889406333,
+  "std_test": 3.497637850947758e-05,
+  "run_val_losses": [
+    0.003989772865575424,
+    0.0039441361135408685,
+    0.003953060481339919
+  ],
+  "run_test_losses": [
+    0.004021652915146481,
+    0.003968127422215666,
+    0.0039369563448278435
+  ],
+  "metrics": {
+    "loadability_margin": {
+      "node_mae_mean": 0.1475571890672048,
+      "node_mae_std": 0.0036240855470203795,
+      "node_rmse_mean": 0.36632049083709717,
+      "node_rmse_std": 0.0018064987533389465,
+      "global_r2_mean": 0.9382745623588562,
+      "global_r2_std": 0.0003670898694023821,
+      "global_mse_mean": 0.13404759764671326,
+      "global_mse_std": 0.000797174772887175,
+      "global_corr_mean": 0.9696350176764862,
+      "global_corr_std": 0.00018138381948194025
+    }
+  },
+  "metrics_per_run": [
+    {
+      "loadability_margin": {
+        "node_mae": 0.1525697410106659,
+        "node_rmse": 0.36887526512145996,
+        "global_r2": 0.9377561807632446,
+        "global_mse": 0.13517332077026367,
+        "global_corr": 0.9693851961300848
+      }
+    },
+    {
+      "loadability_margin": {
+        "node_mae": 0.1441253125667572,
+        "node_rmse": 0.36504480242729187,
+        "global_r2": 0.9385094046592712,
+        "global_mse": 0.13353757560253143,
+        "global_corr": 0.9698103470094641
+      }
+    },
+    {
+      "loadability_margin": {
+        "node_mae": 0.14597651362419128,
+        "node_rmse": 0.3650414049625397,
+        "global_r2": 0.9385581016540527,
+        "global_mse": 0.13343189656734467,
+        "global_corr": 0.9697095098899094
+      }
+    }
+  ]
+}

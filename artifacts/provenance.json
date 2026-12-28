@@ -1,0 +1,637 @@
+{
+  "dataset_sha256": "052a73086eb913b12d9dd77dd93500330c671bab9f7a9264ef8b796439d74ae2",
+  "split_seed": 12345,
+  "original_dataset": "datasets/output_optiflexMC_networkReduced_flexibilityDefault_baselineIncluded",
+  "paper": "Machine_Learning_Flexibility (8).pdf",
+  "scope": "RQ1\u2013RQ4: flexibility and loadability; no storage, recurrent pilot, residual models or operational-feasibility RQ5.",
+  "notes": [
+    "Original checkpoints and prediction arrays are copied byte-for-byte; original metadata may retain historical paths, which are never used for loading.",
+    "RQ1/RQ3 use identified daily repetitions; RQ2 uses the archived 32 main-target configurations only. Do not replace full-feature grid cells with newer repetitions.",
+    "Supplied predictions are authoritative for notebook metrics. Rounded PDF values differ in some cells; paper_values.csv exposes these differences instead of modifying artifacts.",
+    "Original model output and gradient behavior and graph features are checked during packaging. Training uses the same global RNG, reset order, loss, scheduler and selection protocol.",
+    "Historical source hashes in copied manifests describe the original code. They are not hashes of this standalone refactor."
+  ],
+  "original_training_environment": {
+    "python": "3.11.16",
+    "torch": "2.8.0+cu128",
+    "pyg": "2.6.1",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3080 Ti"
+  },
+  "source_files": {
+    "artifacts/direct/flexibility_power/FirstEstimate.json": {
+      "source": "results/paper_accuracy/flexibility_power/FirstEstimate.json",
+      "sha256": "0b83e13be25276268506a10eefc603039e70416e23f91e3e235d4ae99947824e"
+    },
+    "artifacts/direct/flexibility_power/GNNOnly_seed1.json": {
+      "source": "results/paper_accuracy/flexibility_power/GNNOnly_seed1.json",
+      "sha256": "ff104d9f0e8b61f440f162801afde6eaba5bab7c15bfaadb765478ce30a259d6"
+    },
+    "artifacts/direct/flexibility_power/GNNOnly_seed2.json": {
+      "source": "results/paper_accuracy/flexibility_power/GNNOnly_seed2.json",
+      "sha256": "5ae10eb2662091d5dbbfe1ee5455210f8135c0d5a2d8936e81d8b44aaf8c9f5e"
+    },
+    "artifacts/direct/flexibility_power/GNNOnly_seed3.json": {
+      "source": "results/paper_accuracy/flexibility_power/GNNOnly_seed3.json",
+      "sha256": "855e22166ce04daf69c807106a6119e1f9d154536252c82fb5599007dc40d485"
+    },
+    "artifacts/direct/flexibility_power/MLPBasic_seed1.json": {
+      "source": "results/paper_accuracy/flexibility_power/MLPBasic_seed1.json",
+      "sha256": "17d6cdeeaaa0b248febf03277927bab4fcf4469b2d31aeea2c4ec771d74114e4"
+    },
+    "artifacts/direct/flexibility_power/MLPBasic_seed2.json": {
+      "source": "results/paper_accuracy/flexibility_power/MLPBasic_seed2.json",
+      "sha256": "a18ec141e626ae312c56ffa8af5de08726275902c7ca224e78c8b3f7ddb2421e"
+    },
+    "artifacts/direct/flexibility_power/MLPBasic_seed3.json": {
+      "source": "results/paper_accuracy/flexibility_power/MLPBasic_seed3.json",
+      "sha256": "ae4cebcd29fbed73ce2d1fc79fb185e8fff666d31ba70519fb11c427e4a50e4c"
+    },
+    "artifacts/direct/flexibility_power/manifest.json": {
+      "source": "results/paper_accuracy/flexibility_power/manifest.json",
+      "sha256": "fc294f0161bea6b8470a2a93c3d2311af3beb05e893016e3ce471869fc180699"
+    },
+    "artifacts/direct/flexibility_power/models/GNNOnly_seed1.pt": {
+      "source": "results/paper_accuracy/flexibility_power/models/GNNOnly_seed1.pt",
+      "sha256": "3907d16208a29db049bea45b2286cd59f7bc1565e405760b41e8ae54cdccc202"
+    },
+    "artifacts/direct/flexibility_power/models/GNNOnly_seed2.pt": {
+      "source": "results/paper_accuracy/flexibility_power/models/GNNOnly_seed2.pt",
+      "sha256": "3aee1ae286b888c0bf529e92bf30808e39ca4b718c3b4b4f83a6e0a48397e6a4"
+    },
+    "artifacts/direct/flexibility_power/models/GNNOnly_seed3.pt": {
+      "source": "results/paper_accuracy/flexibility_power/models/GNNOnly_seed3.pt",
+      "sha256": "e045b7d0e35cfaeca10ae6b75ef66817f4e4dabb190eef2bbff7332e2f4c10f4"
+    },
+    "artifacts/direct/flexibility_power/models/MLPBasic_seed1.pt": {
+      "source": "results/paper_accuracy/flexibility_power/models/MLPBasic_seed1.pt",
+      "sha256": "818c870be7ef6f7aabc053d4d7e867cc024b01279205972e41d93678a919e580"
+    },
+    "artifacts/direct/flexibility_power/models/MLPBasic_seed2.pt": {
+      "source": "results/paper_accuracy/flexibility_power/models/MLPBasic_seed2.pt",
+      "sha256": "37fef48a5bce624f2b03964133b78fa66bcb1666044a4a4f84ad1b3496dbf708"
+    },
+    "artifacts/direct/flexibility_power/models/MLPBasic_seed3.pt": {
+      "source": "results/paper_accuracy/flexibility_power/models/MLPBasic_seed3.pt",
+      "sha256": "3e03e555deb6f495feecc72f8157604ae7b4b6715725730e094a84da1e235091"
+    },
+    "artifacts/direct/flexibility_power/predictions/FirstEstimate.npz": {
+      "source": "results/paper_accuracy/flexibility_power/predictions/FirstEstimate.npz",
+      "sha256": "4797aee2a83d23f2c284bc207ca9d743fd29574eec4b11f2669f8e75c9051838"
+    },
+    "artifacts/direct/flexibility_power/predictions/GNNOnly_seed1.npz": {
+      "source": "results/paper_accuracy/flexibility_power/predictions/GNNOnly_seed1.npz",
+      "sha256": "22e36d9126d52177e2d80c0226b6832b8749db8a1cc752bf93ba263cacb20da1"
+    },
+    "artifacts/direct/flexibility_power/predictions/GNNOnly_seed2.npz": {
+      "source": "results/paper_accuracy/flexibility_power/predictions/GNNOnly_seed2.npz",
+      "sha256": "d5ec5616ae8145b9737d1a1355931ce4079b0f13f99a9f3be1fb1711a7dd9eb5"
+    },
+    "artifacts/direct/flexibility_power/predictions/GNNOnly_seed3.npz": {
+      "source": "results/paper_accuracy/flexibility_power/predictions/GNNOnly_seed3.npz",
+      "sha256": "e4c22764ad965f82b8376b804135d2a2bd75dc3e10ec1bce582a9c98d411ed2a"
+    },
+    "artifacts/direct/flexibility_power/predictions/MLPBasic_seed1.npz": {
+      "source": "results/paper_accuracy/flexibility_power/predictions/MLPBasic_seed1.npz",
+      "sha256": "9b19d0a2c86603aa607f8fd7df579231f1f04b37e21b1b041b7e9f6a3ae183c7"
+    },
+    "artifacts/direct/flexibility_power/predictions/MLPBasic_seed2.npz": {
+      "source": "results/paper_accuracy/flexibility_power/predictions/MLPBasic_seed2.npz",
+      "sha256": "924631cf74a2db537df91d3c46959d62d1df17610a539aed3223b089b50548ab"
+    },
+    "artifacts/direct/flexibility_power/predictions/MLPBasic_seed3.npz": {
+      "source": "results/paper_accuracy/flexibility_power/predictions/MLPBasic_seed3.npz",
+      "sha256": "2f15f0ec69188f39603766f6b74032b917770ae2d3c95f5ae425b100f28fc3ac"
+    },
+    "artifacts/direct/loadability_margin/FirstEstimate.json": {
+      "source": "results/paper_accuracy/loadability_margin/FirstEstimate.json",
+      "sha256": "431a91e3511fc17c4436a411767a9cc2a9ad237df9cb74a88af16d3a313f14f0"
+    },
+    "artifacts/direct/loadability_margin/GNNOnly_seed1.json": {
+      "source": "results/paper_accuracy/loadability_margin/GNNOnly_seed1.json",
+      "sha256": "b510f175413426fd5202f71bd44ecf67bcfd4df8fee763c9fe69adbf40dc00ac"
+    },
+    "artifacts/direct/loadability_margin/GNNOnly_seed2.json": {
+      "source": "results/paper_accuracy/loadability_margin/GNNOnly_seed2.json",
+      "sha256": "b0e0e0845a096e688c5074d6e43662f38233053563329bf8645a29b6174af5b3"
+    },
+    "artifacts/direct/loadability_margin/GNNOnly_seed3.json": {
+      "source": "results/paper_accuracy/loadability_margin/GNNOnly_seed3.json",
+      "sha256": "645f76286685136704e62dbdbf450f53eb4a3344fbfba576fbde84c7257cc159"
+    },
+    "artifacts/direct/loadability_margin/MLPBasic_seed1.json": {
+      "source": "results/paper_accuracy/loadability_margin/MLPBasic_seed1.json",
+      "sha256": "e919bc8c0f23ad93be708067a72c96e45e72cc0c8cafabe46823fe10a3fd238b"
+    },
+    "artifacts/direct/loadability_margin/MLPBasic_seed2.json": {
+      "source": "results/paper_accuracy/loadability_margin/MLPBasic_seed2.json",
+      "sha256": "16577bb98a070fb1cdb2f5125c2e76c7674415c6c6b19114dbb66c94027477c3"
+    },
+    "artifacts/direct/loadability_margin/MLPBasic_seed3.json": {
+      "source": "results/paper_accuracy/loadability_margin/MLPBasic_seed3.json",
+      "sha256": "a98d862ecf67d90029c1bb12b911f566093278e3c8a45fa1c3e32ed500fff322"
+    },
+    "artifacts/direct/loadability_margin/manifest.json": {
+      "source": "results/paper_accuracy/loadability_margin/manifest.json",
+      "sha256": "45d712072d838451326e590d6ff642fa96bb6fd54abdd5011d547bdc1c53708e"
+    },
+    "artifacts/direct/loadability_margin/models/GNNOnly_seed1.pt": {
+      "source": "results/paper_accuracy/loadability_margin/models/GNNOnly_seed1.pt",
+      "sha256": "6e99f11dd93d6c78b8f4127d3c1cd3fbf921eff62bc501ab2bb31bd9d33a347f"
+    },
+    "artifacts/direct/loadability_margin/models/GNNOnly_seed2.pt": {
+      "source": "results/paper_accuracy/loadability_margin/models/GNNOnly_seed2.pt",
+      "sha256": "091f407849d0dd0d5aa5397e7125b88bc508a7a5b097968f0d903b379cc3cc85"
+    },
+    "artifacts/direct/loadability_margin/models/GNNOnly_seed3.pt": {
+      "source": "results/paper_accuracy/loadability_margin/models/GNNOnly_seed3.pt",
+      "sha256": "aeabc5bde4f76637c6855291434ed57d0d89c49ccf6bd6cb0d5c88b7b3111736"
+    },
+    "artifacts/direct/loadability_margin/models/MLPBasic_seed1.pt": {
+      "source": "results/paper_accuracy/loadability_margin/models/MLPBasic_seed1.pt",
+      "sha256": "d1d1ec828bdc780bcf15b1e9ad684cecf71b395ee9a215eb7abb26afe7e82792"
+    },
+    "artifacts/direct/loadability_margin/models/MLPBasic_seed2.pt": {
+      "source": "results/paper_accuracy/loadability_margin/models/MLPBasic_seed2.pt",
+      "sha256": "2703beeb8ad7e6f4e6651618d6a4988380d16a6b7ea309375ed07f7aef6fc2db"
+    },
+    "artifacts/direct/loadability_margin/models/MLPBasic_seed3.pt": {
+      "source": "results/paper_accuracy/loadability_margin/models/MLPBasic_seed3.pt",
+      "sha256": "5f9f406a567c29d8d9a0f177135af4d227a44bc4322f059580d877ea33369dec"
+    },
+    "artifacts/direct/loadability_margin/predictions/FirstEstimate.npz": {
+      "source": "results/paper_accuracy/loadability_margin/predictions/FirstEstimate.npz",
+      "sha256": "84a5d95fffa5a509c3c33eceba632dda5b21c150440cd082a2b5f1fec5e10aa8"
+    },
+    "artifacts/direct/loadability_margin/predictions/GNNOnly_seed1.npz": {
+      "source": "results/paper_accuracy/loadability_margin/predictions/GNNOnly_seed1.npz",
+      "sha256": "d142811765e117bbecc027629e54d0807c1e80fe8625d22efec9adcd5bae27ff"
+    },
+    "artifacts/direct/loadability_margin/predictions/GNNOnly_seed2.npz": {
+      "source": "results/paper_accuracy/loadability_margin/predictions/GNNOnly_seed2.npz",
+      "sha256": "2ac31107fce205a7f98e4b93f640352c4769129353b5ca26eda601f77a63c333"
+    },
+    "artifacts/direct/loadability_margin/predictions/GNNOnly_seed3.npz": {
+      "source": "results/paper_accuracy/loadability_margin/predictions/GNNOnly_seed3.npz",
+      "sha256": "f3d64ad87ca5dc2e64467ec8dd0635ecea664c9373a71f99e360c1fab4da62d9"
+    },
+    "artifacts/direct/loadability_margin/predictions/MLPBasic_seed1.npz": {
+      "source": "results/paper_accuracy/loadability_margin/predictions/MLPBasic_seed1.npz",
+      "sha256": "2d8f5d55b64962fc8d48dd5a8f7f27e634d4722adc24b7c60550dd108be9ec56"
+    },
+    "artifacts/direct/loadability_margin/predictions/MLPBasic_seed2.npz": {
+      "source": "results/paper_accuracy/loadability_margin/predictions/MLPBasic_seed2.npz",
+      "sha256": "3cc06f2d80980636c40803fd054147524bad1cdfca71c83b33111cf3ae2313ac"
+    },
+    "artifacts/direct/loadability_margin/predictions/MLPBasic_seed3.npz": {
+      "source": "results/paper_accuracy/loadability_margin/predictions/MLPBasic_seed3.npz",
+      "sha256": "a6a42e888a952127b30687501b435fa2641ecc1fd2f86ca4e3c0c1b67d0dc1a8"
+    },
+    "artifacts/upstream/flexibility_power_fe/MLPBasic/manifest.json": {
+      "source": "results/first_estimate_pipeline/upstream/flexibility_power_fe/MLPBasic/manifest.json",
+      "sha256": "078dd0e5dc501497ac39fad890199057a43e7b7730e8fb0b7da8e5a20005a34c"
+    },
+    "artifacts/upstream/flexibility_power_fe/MLPBasic/models/seed1.pt": {
+      "source": "results/first_estimate_pipeline/upstream/flexibility_power_fe/MLPBasic/models/seed1.pt",
+      "sha256": "28b3222003fc37ab7dec16212501d7be60f3dbc9eb20dc73f6db40732270a7ee"
+    },
+    "artifacts/upstream/flexibility_power_fe/MLPBasic/models/seed2.pt": {
+      "source": "results/first_estimate_pipeline/upstream/flexibility_power_fe/MLPBasic/models/seed2.pt",
+      "sha256": "aadb65896798fa96bd0909d4f05591b4c5e5dd3cced538975527a22353dd5730"
+    },
+    "artifacts/upstream/flexibility_power_fe/MLPBasic/models/seed3.pt": {
+      "source": "results/first_estimate_pipeline/upstream/flexibility_power_fe/MLPBasic/models/seed3.pt",
+      "sha256": "ee3a73bcf06a7fb94a909328746397a18a58ef44848b1c6b3a1e09e6ef43b391"
+    },
+    "artifacts/upstream/flexibility_power_fe/MLPBasic/predictions/seed1_test.npz": {
+      "source": "results/first_estimate_pipeline/upstream/flexibility_power_fe/MLPBasic/predictions/seed1_test.npz",
+      "sha256": "25a416699ca6faf4c2fcb7efc786415c4f35886e554450af4f70962e5c2e096a"
+    },
+    "artifacts/upstream/flexibility_power_fe/MLPBasic/predictions/seed1_val.npz": {
+      "source": "results/first_estimate_pipeline/upstream/flexibility_power_fe/MLPBasic/predictions/seed1_val.npz",
+      "sha256": "4b491ab90b36e7cca6e065fcb0dd9f73fa5fcc1c607d4717ff35d60a42e1babd"
+    },
+    "artifacts/upstream/flexibility_power_fe/MLPBasic/predictions/seed2_test.npz": {
+      "source": "results/first_estimate_pipeline/upstream/flexibility_power_fe/MLPBasic/predictions/seed2_test.npz",
+      "sha256": "90199b558fea014bd658325608ad2d7061e5228861d57f4f1619491203a6039a"
+    },
+    "artifacts/upstream/flexibility_power_fe/MLPBasic/predictions/seed2_val.npz": {
+      "source": "results/first_estimate_pipeline/upstream/flexibility_power_fe/MLPBasic/predictions/seed2_val.npz",
+      "sha256": "7f1a4bbd5051de347e30e4acff717108e960fbae0e0c11ef4c18220ac8ac86df"
+    },
+    "artifacts/upstream/flexibility_power_fe/MLPBasic/predictions/seed3_test.npz": {
+      "source": "results/first_estimate_pipeline/upstream/flexibility_power_fe/MLPBasic/predictions/seed3_test.npz",
+      "sha256": "5ea2359a22386e45149be06b94480ccd0f8168fb539d0f9a2781781340478026"
+    },
+    "artifacts/upstream/flexibility_power_fe/MLPBasic/predictions/seed3_val.npz": {
+      "source": "results/first_estimate_pipeline/upstream/flexibility_power_fe/MLPBasic/predictions/seed3_val.npz",
+      "sha256": "f0330e72acdd8dea95fd517507508476445116ed81dc2a2ceb38438d3578c9dc"
+    },
+    "artifacts/upstream/flexibility_power_fe/MLPBasic/seed1.json": {
+      "source": "results/first_estimate_pipeline/upstream/flexibility_power_fe/MLPBasic/seed1.json",
+      "sha256": "94c36199c1f0f20ce132caf89b990770aa2439451c0ed9e5f92c3bccd0833024"
+    },
+    "artifacts/upstream/flexibility_power_fe/MLPBasic/seed2.json": {
+      "source": "results/first_estimate_pipeline/upstream/flexibility_power_fe/MLPBasic/seed2.json",
+      "sha256": "c130592f1547209affb1f64fd458dd8f365b8c75fb0d17d44f8f930570d95ba8"
+    },
+    "artifacts/upstream/flexibility_power_fe/MLPBasic/seed3.json": {
+      "source": "results/first_estimate_pipeline/upstream/flexibility_power_fe/MLPBasic/seed3.json",
+      "sha256": "c1901a079d11254aab08052da803289a3e0b6f75fafb0275055ca8aa9b4b7ec4"
+    },
+    "artifacts/upstream/flexibility_power_fe/GNNOnly/manifest.json": {
+      "source": "results/first_estimate_pipeline/upstream/flexibility_power_fe/GNNOnly/manifest.json",
+      "sha256": "a49de53624c2ad193e11dbbbc7fe0afcc35d0b88a16941a499e93cce51885149"
+    },
+    "artifacts/upstream/flexibility_power_fe/GNNOnly/models/seed1.pt": {
+      "source": "results/first_estimate_pipeline/upstream/flexibility_power_fe/GNNOnly/models/seed1.pt",
+      "sha256": "cdeb89232523cbbebaf79296fee0e8159d6f1569b7d5d6213834b8010ec94950"
+    },
+    "artifacts/upstream/flexibility_power_fe/GNNOnly/models/seed2.pt": {
+      "source": "results/first_estimate_pipeline/upstream/flexibility_power_fe/GNNOnly/models/seed2.pt",
+      "sha256": "4e9b372df9fd809cf75077f8cb8896c78697e1054f30a71baae91ce6ff94282f"
+    },
+    "artifacts/upstream/flexibility_power_fe/GNNOnly/models/seed3.pt": {
+      "source": "results/first_estimate_pipeline/upstream/flexibility_power_fe/GNNOnly/models/seed3.pt",
+      "sha256": "018aeed1fc997353d4ba9e8457c40b2316a5e97d2ee04466ea08219e0d3ef6c7"
+    },
+    "artifacts/upstream/flexibility_power_fe/GNNOnly/predictions/seed1_test.npz": {
+      "source": "results/first_estimate_pipeline/upstream/flexibility_power_fe/GNNOnly/predictions/seed1_test.npz",
+      "sha256": "534d672c6115e88580f43e42f891360103c7beaff7bed2813312037250218a8d"
+    },
+    "artifacts/upstream/flexibility_power_fe/GNNOnly/predictions/seed1_val.npz": {
+      "source": "results/first_estimate_pipeline/upstream/flexibility_power_fe/GNNOnly/predictions/seed1_val.npz",
+      "sha256": "6113ad714fcf7432d7fad5d6eff62e4d7866b26e9066fba8730c0d412fb2c247"
+    },
+    "artifacts/upstream/flexibility_power_fe/GNNOnly/predictions/seed2_test.npz": {
+      "source": "results/first_estimate_pipeline/upstream/flexibility_power_fe/GNNOnly/predictions/seed2_test.npz",
+      "sha256": "24ec555e77f0dd561790a387483f94c1a43eb2fe7b1642be5d30140216e3fc1e"
+    },
+    "artifacts/upstream/flexibility_power_fe/GNNOnly/predictions/seed2_val.npz": {
+      "source": "results/first_estimate_pipeline/upstream/flexibility_power_fe/GNNOnly/predictions/seed2_val.npz",
+      "sha256": "904d701389e51c2a2fc7e0e30ed3f225a7aa8c324ef7b58b6c9a5545b92093c7"
+    },
+    "artifacts/upstream/flexibility_power_fe/GNNOnly/predictions/seed3_test.npz": {
+      "source": "results/first_estimate_pipeline/upstream/flexibility_power_fe/GNNOnly/predictions/seed3_test.npz",
+      "sha256": "1ef66806d48492b017dbf7411a76dbe107a920b512f0574ea0aae722462d21f8"
+    },
+    "artifacts/upstream/flexibility_power_fe/GNNOnly/predictions/seed3_val.npz": {
+      "source": "results/first_estimate_pipeline/upstream/flexibility_power_fe/GNNOnly/predictions/seed3_val.npz",
+      "sha256": "a4aa40c1f9aff3294413ca30fe95e46f69b81ac3a447656aef97fb9343099601"
+    },
+    "artifacts/upstream/flexibility_power_fe/GNNOnly/seed1.json": {
+      "source": "results/first_estimate_pipeline/upstream/flexibility_power_fe/GNNOnly/seed1.json",
+      "sha256": "33a7946c614de0e1e3e62d0d2039c250019a50a55348e5f6cf00b07809f2454a"
+    },
+    "artifacts/upstream/flexibility_power_fe/GNNOnly/seed2.json": {
+      "source": "results/first_estimate_pipeline/upstream/flexibility_power_fe/GNNOnly/seed2.json",
+      "sha256": "d03b1b3750ddebec7d4dfab78c201fe82fc75d2887815c75186dbe1e17d26e7e"
+    },
+    "artifacts/upstream/flexibility_power_fe/GNNOnly/seed3.json": {
+      "source": "results/first_estimate_pipeline/upstream/flexibility_power_fe/GNNOnly/seed3.json",
+      "sha256": "ea284e0569b3f7192df41e3db262c0681a7fd265f05d62f062dc91b5abe90059"
+    },
+    "artifacts/upstream/loadability_margin_fe/MLPBasic/manifest.json": {
+      "source": "results/first_estimate_pipeline/upstream/loadability_margin_fe/MLPBasic/manifest.json",
+      "sha256": "4dccc51fbd4293ca4ac0cd1d3ac5be6c5d3e760da0bee4c840ffac1f8bf0ed2d"
+    },
+    "artifacts/upstream/loadability_margin_fe/MLPBasic/models/seed1.pt": {
+      "source": "results/first_estimate_pipeline/upstream/loadability_margin_fe/MLPBasic/models/seed1.pt",
+      "sha256": "4ce7d86560698bf5e4637c2d75cdbf0f517b19136ea31ad1a80ca8fc23bbf2b7"
+    },
+    "artifacts/upstream/loadability_margin_fe/MLPBasic/models/seed2.pt": {
+      "source": "results/first_estimate_pipeline/upstream/loadability_margin_fe/MLPBasic/models/seed2.pt",
+      "sha256": "758b19377e25a25bd03b0fb8c4d4405792166d42be8c9d8e0639ba46a8659c3d"
+    },
+    "artifacts/upstream/loadability_margin_fe/MLPBasic/models/seed3.pt": {
+      "source": "results/first_estimate_pipeline/upstream/loadability_margin_fe/MLPBasic/models/seed3.pt",
+      "sha256": "3b1c635c3a79c131f403bfdb0e0e1c7aa40c21527eb52ed7e30632d8b3342ce1"
+    },
+    "artifacts/upstream/loadability_margin_fe/MLPBasic/predictions/seed1_test.npz": {
+      "source": "results/first_estimate_pipeline/upstream/loadability_margin_fe/MLPBasic/predictions/seed1_test.npz",
+      "sha256": "5e8f16c6c20a0c7a1d350dc465d869b5c48516bd057f17ce77c03bb5353908f5"
+    },
+    "artifacts/upstream/loadability_margin_fe/MLPBasic/predictions/seed1_val.npz": {
+      "source": "results/first_estimate_pipeline/upstream/loadability_margin_fe/MLPBasic/predictions/seed1_val.npz",
+      "sha256": "18581e1f6e49bf36421ea4e9bab95a08135fc1b43592732746b5791caa3b96c3"
+    },
+    "artifacts/upstream/loadability_margin_fe/MLPBasic/predictions/seed2_test.npz": {
+      "source": "results/first_estimate_pipeline/upstream/loadability_margin_fe/MLPBasic/predictions/seed2_test.npz",
+      "sha256": "6f85b9badb03cb9b7a8a206a667a2d1dd4b1a88541c28d98b70ecce1965ffae3"
+    },
+    "artifacts/upstream/loadability_margin_fe/MLPBasic/predictions/seed2_val.npz": {
+      "source": "results/first_estimate_pipeline/upstream/loadability_margin_fe/MLPBasic/predictions/seed2_val.npz",
+      "sha256": "07bc770c5fdd462ca3128455f73c716f50c324deb289b44926741a7c7f0a23ac"
+    },
+    "artifacts/upstream/loadability_margin_fe/MLPBasic/predictions/seed3_test.npz": {
+      "source": "results/first_estimate_pipeline/upstream/loadability_margin_fe/MLPBasic/predictions/seed3_test.npz",
+      "sha256": "06b6aa8b0be9a910fac69cb379b9d43dbbe302c6c884a034c1ba46352d5419d3"
+    },
+    "artifacts/upstream/loadability_margin_fe/MLPBasic/predictions/seed3_val.npz": {
+      "source": "results/first_estimate_pipeline/upstream/loadability_margin_fe/MLPBasic/predictions/seed3_val.npz",
+      "sha256": "8747b03344d78efe4bfa69d89100eb318a16be04cf181e430b7509acf6fedc22"
+    },
+    "artifacts/upstream/loadability_margin_fe/MLPBasic/seed1.json": {
+      "source": "results/first_estimate_pipeline/upstream/loadability_margin_fe/MLPBasic/seed1.json",
+      "sha256": "a40a01e8049526f998763ef413a46c8dafaeb59cece3231f2dd76562c883ab86"
+    },
+    "artifacts/upstream/loadability_margin_fe/MLPBasic/seed2.json": {
+      "source": "results/first_estimate_pipeline/upstream/loadability_margin_fe/MLPBasic/seed2.json",
+      "sha256": "5ad1cbd439253e490ad6c8b5e84d26f4faeebdf6e0eadf3ce37933463bae7826"
+    },
+    "artifacts/upstream/loadability_margin_fe/MLPBasic/seed3.json": {
+      "source": "results/first_estimate_pipeline/upstream/loadability_margin_fe/MLPBasic/seed3.json",
+      "sha256": "5391ceb595f45c1b8ed6f18f1a2d0a9a5ae323533f4e7472829cf07007c9e926"
+    },
+    "artifacts/upstream/loadability_margin_fe/GNNOnly/manifest.json": {
+      "source": "results/first_estimate_pipeline/upstream/loadability_margin_fe/GNNOnly/manifest.json",
+      "sha256": "7806a1e6f892f7e286793e388e81873af8bcdca55e6ebd1ced76415563f1e1f5"
+    },
+    "artifacts/upstream/loadability_margin_fe/GNNOnly/models/seed1.pt": {
+      "source": "results/first_estimate_pipeline/upstream/loadability_margin_fe/GNNOnly/models/seed1.pt",
+      "sha256": "4e6f924b1e0a25592cd6bfe81c77951f899d2a86c6c8a32228f509b1baac2cc0"
+    },
+    "artifacts/upstream/loadability_margin_fe/GNNOnly/models/seed2.pt": {
+      "source": "results/first_estimate_pipeline/upstream/loadability_margin_fe/GNNOnly/models/seed2.pt",
+      "sha256": "a126b1e137e4a130e4cba70a7082a1b2730d02ce088711a4f32e18a63ddba670"
+    },
+    "artifacts/upstream/loadability_margin_fe/GNNOnly/models/seed3.pt": {
+      "source": "results/first_estimate_pipeline/upstream/loadability_margin_fe/GNNOnly/models/seed3.pt",
+      "sha256": "ddfc89319a6808cd5b9d6e7dc7abec1a2a61413a2571b5a9c28600a2e5367309"
+    },
+    "artifacts/upstream/loadability_margin_fe/GNNOnly/predictions/seed1_test.npz": {
+      "source": "results/first_estimate_pipeline/upstream/loadability_margin_fe/GNNOnly/predictions/seed1_test.npz",
+      "sha256": "7044eae70a301f77cc5bfedac89e8f552d628a9c2a327b2dc05d8cf9f98d5d44"
+    },
+    "artifacts/upstream/loadability_margin_fe/GNNOnly/predictions/seed1_val.npz": {
+      "source": "results/first_estimate_pipeline/upstream/loadability_margin_fe/GNNOnly/predictions/seed1_val.npz",
+      "sha256": "f892e27341e62761c852fb634218e60d60d864a362d2303eabf7d0ca5539bf8f"
+    },
+    "artifacts/upstream/loadability_margin_fe/GNNOnly/predictions/seed2_test.npz": {
+      "source": "results/first_estimate_pipeline/upstream/loadability_margin_fe/GNNOnly/predictions/seed2_test.npz",
+      "sha256": "f7349bd3098a0830e5dcb4151705f61a26616aecd2b1bf2011824ee4a57642f8"
+    },
+    "artifacts/upstream/loadability_margin_fe/GNNOnly/predictions/seed2_val.npz": {
+      "source": "results/first_estimate_pipeline/upstream/loadability_margin_fe/GNNOnly/predictions/seed2_val.npz",
+      "sha256": "364bcf86d0a3e8181e608c4d38bc86e5bd9f6e6233844e2c7077d1bd68c7b485"
+    },
+    "artifacts/upstream/loadability_margin_fe/GNNOnly/predictions/seed3_test.npz": {
+      "source": "results/first_estimate_pipeline/upstream/loadability_margin_fe/GNNOnly/predictions/seed3_test.npz",
+      "sha256": "cfdf2315f3cd051494bb4b99b1664603f0f3d17aa09f86bace7bdb4ff55d65dd"
+    },
+    "artifacts/upstream/loadability_margin_fe/GNNOnly/predictions/seed3_val.npz": {
+      "source": "results/first_estimate_pipeline/upstream/loadability_margin_fe/GNNOnly/predictions/seed3_val.npz",
+      "sha256": "028ca91da582683cdc532f6c19daca77eee372fdf882c76eda8c51b9a018ef11"
+    },
+    "artifacts/upstream/loadability_margin_fe/GNNOnly/seed1.json": {
+      "source": "results/first_estimate_pipeline/upstream/loadability_margin_fe/GNNOnly/seed1.json",
+      "sha256": "0dd91567f0e7e1bdb6c64e8261c4492ff196abc92fd39e2b178a04bc76478ce1"
+    },
+    "artifacts/upstream/loadability_margin_fe/GNNOnly/seed2.json": {
+      "source": "results/first_estimate_pipeline/upstream/loadability_margin_fe/GNNOnly/seed2.json",
+      "sha256": "93ed90ac06b95714d64c1041ce58eb201ac11cdfbf31d3ca210e141e0de9aab5"
+    },
+    "artifacts/upstream/loadability_margin_fe/GNNOnly/seed3.json": {
+      "source": "results/first_estimate_pipeline/upstream/loadability_margin_fe/GNNOnly/seed3.json",
+      "sha256": "8b73017f61e6991cb250ba8ca4f52e430abbe5785d5671ec0f9330c70336be3b"
+    },
+    "artifacts/cascade/flexibility_power_GNNOnly_seed1.json": {
+      "source": "results/first_estimate_pipeline/pipeline/flexibility_power_GNNOnly_seed1.json",
+      "sha256": "6bdd524ebb4f84a365809b06a2fd4c7c1381cc3ddbfc4cd8c7523a7e944a2431"
+    },
+    "artifacts/cascade/flexibility_power_GNNOnly_seed2.json": {
+      "source": "results/first_estimate_pipeline/pipeline/flexibility_power_GNNOnly_seed2.json",
+      "sha256": "92591537ecdcf4bddd8fbcb4c9c0689f25501977a73e75c296d53fe932290c18"
+    },
+    "artifacts/cascade/flexibility_power_GNNOnly_seed3.json": {
+      "source": "results/first_estimate_pipeline/pipeline/flexibility_power_GNNOnly_seed3.json",
+      "sha256": "4b2961765d07196a2d7ac325fa29ca530f293693aae2a99f4f103b012afec65e"
+    },
+    "artifacts/cascade/flexibility_power_MLPBasic_seed1.json": {
+      "source": "results/first_estimate_pipeline/pipeline/flexibility_power_MLPBasic_seed1.json",
+      "sha256": "50182fb0b1fd342872f99aeb95a167f37e98fca495adefa328192528343a0219"
+    },
+    "artifacts/cascade/flexibility_power_MLPBasic_seed2.json": {
+      "source": "results/first_estimate_pipeline/pipeline/flexibility_power_MLPBasic_seed2.json",
+      "sha256": "e663af3b1b239b04d197a961d73bf764e2fbbbed7e0dc734c1a34fdadbb0df11"
+    },
+    "artifacts/cascade/flexibility_power_MLPBasic_seed3.json": {
+      "source": "results/first_estimate_pipeline/pipeline/flexibility_power_MLPBasic_seed3.json",
+      "sha256": "7b2455a2978da9b98e5cb14d33c5e20bea0dc135199d397f14d03d6226d811c5"
+    },
+    "artifacts/cascade/loadability_margin_GNNOnly_seed1.json": {
+      "source": "results/first_estimate_pipeline/pipeline/loadability_margin_GNNOnly_seed1.json",
+      "sha256": "752d0cf021c67aafc1fe9808eac2ede4fd09bfde69222981b86ee7b53888b46f"
+    },
+    "artifacts/cascade/loadability_margin_GNNOnly_seed2.json": {
+      "source": "results/first_estimate_pipeline/pipeline/loadability_margin_GNNOnly_seed2.json",
+      "sha256": "13cc7dc26140b289d73ed0e00d534cb5f27e71d04a95e7015d0038115009fa5c"
+    },
+    "artifacts/cascade/loadability_margin_GNNOnly_seed3.json": {
+      "source": "results/first_estimate_pipeline/pipeline/loadability_margin_GNNOnly_seed3.json",
+      "sha256": "cf7d08eb31230a4f2a4570699125ae2286179abddf5e2f924802904f9abf48a6"
+    },
+    "artifacts/cascade/loadability_margin_MLPBasic_seed1.json": {
+      "source": "results/first_estimate_pipeline/pipeline/loadability_margin_MLPBasic_seed1.json",
+      "sha256": "2cd1c8446a068a6d3235f63fdbaf6b6d4981acbe531e3bfa9db5abd2c16e3521"
+    },
+    "artifacts/cascade/loadability_margin_MLPBasic_seed2.json": {
+      "source": "results/first_estimate_pipeline/pipeline/loadability_margin_MLPBasic_seed2.json",
+      "sha256": "39843dc56c7154a1d29f08e033eb610d2392341e271bc0be35513b0b78a1cd23"
+    },
+    "artifacts/cascade/loadability_margin_MLPBasic_seed3.json": {
+      "source": "results/first_estimate_pipeline/pipeline/loadability_margin_MLPBasic_seed3.json",
+      "sha256": "0c3042cbc3593990ec9337613c552e32a09be36cc44b4b6f2b3efe750ae0faf8"
+    },
+    "artifacts/cascade/predictions/flexibility_power_GNNOnly_seed1.npz": {
+      "source": "results/first_estimate_pipeline/pipeline/predictions/flexibility_power_GNNOnly_seed1.npz",
+      "sha256": "7fafd3ad3ab7fb60d331292f99c3d5d94e8dae9a87d422bc8b28f39c3bda611f"
+    },
+    "artifacts/cascade/predictions/flexibility_power_GNNOnly_seed2.npz": {
+      "source": "results/first_estimate_pipeline/pipeline/predictions/flexibility_power_GNNOnly_seed2.npz",
+      "sha256": "f4c8f8cfb042fb48a62e1dd34f4b7344f4f8800c8a5b652dd669cff2109b29d8"
+    },
+    "artifacts/cascade/predictions/flexibility_power_GNNOnly_seed3.npz": {
+      "source": "results/first_estimate_pipeline/pipeline/predictions/flexibility_power_GNNOnly_seed3.npz",
+      "sha256": "d35734d3619269feef36a4f8fd030608939679b0018ad6eac50dca3dd63244f2"
+    },
+    "artifacts/cascade/predictions/flexibility_power_MLPBasic_seed1.npz": {
+      "source": "results/first_estimate_pipeline/pipeline/predictions/flexibility_power_MLPBasic_seed1.npz",
+      "sha256": "2f7d2ff2f9ad1ce9cb08198b62e06009b7b33902e6424dd613f1d9d352fe6087"
+    },
+    "artifacts/cascade/predictions/flexibility_power_MLPBasic_seed2.npz": {
+      "source": "results/first_estimate_pipeline/pipeline/predictions/flexibility_power_MLPBasic_seed2.npz",
+      "sha256": "83afce7926cb303d020e7490676543e877dae536f1cceb3f669bff9bc3000762"
+    },
+    "artifacts/cascade/predictions/flexibility_power_MLPBasic_seed3.npz": {
+      "source": "results/first_estimate_pipeline/pipeline/predictions/flexibility_power_MLPBasic_seed3.npz",
+      "sha256": "73074c8f65d35f09614d09bec889895938f66f862acf1d5bbafead11ddb59a6e"
+    },
+    "artifacts/cascade/predictions/loadability_margin_GNNOnly_seed1.npz": {
+      "source": "results/first_estimate_pipeline/pipeline/predictions/loadability_margin_GNNOnly_seed1.npz",
+      "sha256": "9bbb55085f2b28f97f0c08e0523d9bb78229ca5c402964df0f547de3a7c21a48"
+    },
+    "artifacts/cascade/predictions/loadability_margin_GNNOnly_seed2.npz": {
+      "source": "results/first_estimate_pipeline/pipeline/predictions/loadability_margin_GNNOnly_seed2.npz",
+      "sha256": "9a8bf05a66f81d8f034ddb638d6284e447d0b569e94a5519c144ded0f5608065"
+    },
+    "artifacts/cascade/predictions/loadability_margin_GNNOnly_seed3.npz": {
+      "source": "results/first_estimate_pipeline/pipeline/predictions/loadability_margin_GNNOnly_seed3.npz",
+      "sha256": "b8af6e7aaa1b68beaa8cef8ed06f08f2f26bd6f8c26951f97007f5587eb7001d"
+    },
+    "artifacts/cascade/predictions/loadability_margin_MLPBasic_seed1.npz": {
+      "source": "results/first_estimate_pipeline/pipeline/predictions/loadability_margin_MLPBasic_seed1.npz",
+      "sha256": "0530764c1eedee4a3e5d8b34c76fb985439ee146365cbf653ff93d4eecca72d8"
+    },
+    "artifacts/cascade/predictions/loadability_margin_MLPBasic_seed2.npz": {
+      "source": "results/first_estimate_pipeline/pipeline/predictions/loadability_margin_MLPBasic_seed2.npz",
+      "sha256": "194e12137e61658fb34ef3b25dcc7b28b90e8af1c02852ef15d18517965b8e6c"
+    },
+    "artifacts/cascade/predictions/loadability_margin_MLPBasic_seed3.npz": {
+      "source": "results/first_estimate_pipeline/pipeline/predictions/loadability_margin_MLPBasic_seed3.npz",
+      "sha256": "cb7b8f6ce1dbeac9e916970921266f86b79267827440451d23a5ac5a3b7b2c1f"
+    },
+    "artifacts/grid/grid_results_GNNOnly_flexibility_power_full-nofe_1_seq1_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_GNNOnly_flexibility_power_full-nofe_1_seq1_clampTrue.json",
+      "sha256": "d73be8dbbf78e3350f8229d89e59ee5c765afdca96a98643a74260eb037070d6"
+    },
+    "artifacts/grid/grid_results_GNNOnly_flexibility_power_full-nofe_1_seq24_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_GNNOnly_flexibility_power_full-nofe_1_seq24_clampTrue.json",
+      "sha256": "c6ae829bb6dc70783ef96052d1fa4cc4e25e3f75b28f39d691a3ea46ac719cdd"
+    },
+    "artifacts/grid/grid_results_GNNOnly_flexibility_power_full_1_seq1_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_GNNOnly_flexibility_power_full_1_seq1_clampTrue.json",
+      "sha256": "aab534e44c70d30d815f11f7dd707dd0728a4f4c0fd99ee2c5a4d8bc7397217b"
+    },
+    "artifacts/grid/grid_results_GNNOnly_flexibility_power_full_1_seq24_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_GNNOnly_flexibility_power_full_1_seq24_clampTrue.json",
+      "sha256": "2ae619fd02960f53d9905bba21ff5bc535140b9ff33f26c42accacf9ca40d401"
+    },
+    "artifacts/grid/grid_results_GNNOnly_flexibility_power_reduced-nofe_1_seq1_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_GNNOnly_flexibility_power_reduced-nofe_1_seq1_clampTrue.json",
+      "sha256": "f55f3b151932093720f91e890d33be7b44ba6487ab29327055fff686b9ae9712"
+    },
+    "artifacts/grid/grid_results_GNNOnly_flexibility_power_reduced-nofe_1_seq24_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_GNNOnly_flexibility_power_reduced-nofe_1_seq24_clampTrue.json",
+      "sha256": "8aa4f5ef011ae21596d95fe9bdddabdce67ca7f9a846a72854656f4ca6b30564"
+    },
+    "artifacts/grid/grid_results_GNNOnly_flexibility_power_reduced_1_seq1_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_GNNOnly_flexibility_power_reduced_1_seq1_clampTrue.json",
+      "sha256": "8d5b58627a2bd22399428b138cb202fd92c00786fced7d379ea11fceba2e6220"
+    },
+    "artifacts/grid/grid_results_GNNOnly_flexibility_power_reduced_1_seq24_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_GNNOnly_flexibility_power_reduced_1_seq24_clampTrue.json",
+      "sha256": "70c311a693aac47a43cc350351fd40884aba1b4b8a4e0f8259ef658c653d06fb"
+    },
+    "artifacts/grid/grid_results_GNNOnly_loadability_margin_full-nofe_1_seq1_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_GNNOnly_loadability_margin_full-nofe_1_seq1_clampTrue.json",
+      "sha256": "4232f3e232aa00e3872d2086102e6a0a8bc9ce42157530ce4055979f910529aa"
+    },
+    "artifacts/grid/grid_results_GNNOnly_loadability_margin_full-nofe_1_seq24_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_GNNOnly_loadability_margin_full-nofe_1_seq24_clampTrue.json",
+      "sha256": "ed4949c0785981ac8dfa21ce88b21cfaee32a6449f14bb613a15f9ad9e3c3ca5"
+    },
+    "artifacts/grid/grid_results_GNNOnly_loadability_margin_full_1_seq1_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_GNNOnly_loadability_margin_full_1_seq1_clampTrue.json",
+      "sha256": "05c094d2a8a8e113ee5f6db9b06c4c03a032fb7acc12b48408ec8b4a3519a19b"
+    },
+    "artifacts/grid/grid_results_GNNOnly_loadability_margin_full_1_seq24_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_GNNOnly_loadability_margin_full_1_seq24_clampTrue.json",
+      "sha256": "71e46e4c857a9f29dcaeab3e90b1641d9c0144673b752a3a61cdc525be79241b"
+    },
+    "artifacts/grid/grid_results_GNNOnly_loadability_margin_reduced-nofe_1_seq1_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_GNNOnly_loadability_margin_reduced-nofe_1_seq1_clampTrue.json",
+      "sha256": "15fc91a43c3bbbdef2da9263fdb3c027e07017bc82c5a50f892f58f740ffc880"
+    },
+    "artifacts/grid/grid_results_GNNOnly_loadability_margin_reduced-nofe_1_seq24_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_GNNOnly_loadability_margin_reduced-nofe_1_seq24_clampTrue.json",
+      "sha256": "a1c6e3b712bf385fda0b948624d95557d1e88a4f689275e06b96fc7c7b7e3c21"
+    },
+    "artifacts/grid/grid_results_GNNOnly_loadability_margin_reduced_1_seq1_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_GNNOnly_loadability_margin_reduced_1_seq1_clampTrue.json",
+      "sha256": "3a757fa240f41249c23a95d9656288dc13456bb286223b0517d468ecea4444cc"
+    },
+    "artifacts/grid/grid_results_GNNOnly_loadability_margin_reduced_1_seq24_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_GNNOnly_loadability_margin_reduced_1_seq24_clampTrue.json",
+      "sha256": "5f197802d7550fe1bb03dde3195b37abf73117f1fa19879e9a135f1b78b975fc"
+    },
+    "artifacts/grid/grid_results_MLPBasic_flexibility_power_full-nofe_3_seq1_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_MLPBasic_flexibility_power_full-nofe_3_seq1_clampTrue.json",
+      "sha256": "e8a31d298a661f3208911fcbc706d9085660f580122c12d44e4223632d11f10f"
+    },
+    "artifacts/grid/grid_results_MLPBasic_flexibility_power_full-nofe_3_seq24_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_MLPBasic_flexibility_power_full-nofe_3_seq24_clampTrue.json",
+      "sha256": "3bdf210adcb4f693768c06ac3e27bdf7fc093d2d7630b4e6144fa9148fdb298d"
+    },
+    "artifacts/grid/grid_results_MLPBasic_flexibility_power_full_3_seq1_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_MLPBasic_flexibility_power_full_3_seq1_clampTrue.json",
+      "sha256": "14baf18d3c5a915591edf192a15f5e2ecae12b96736098dc6a4d002fcab8479e"
+    },
+    "artifacts/grid/grid_results_MLPBasic_flexibility_power_full_3_seq24_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_MLPBasic_flexibility_power_full_3_seq24_clampTrue.json",
+      "sha256": "2b8af61e9e4784c440d1411302d4040263d907eb0a98fa238a9fd4e458cd58d1"
+    },
+    "artifacts/grid/grid_results_MLPBasic_flexibility_power_reduced-nofe_3_seq1_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_MLPBasic_flexibility_power_reduced-nofe_3_seq1_clampTrue.json",
+      "sha256": "dfe6b48d270788a2c77a4bc9cecdd139eba753dc696431a18c53ae1e3a28ccda"
+    },
+    "artifacts/grid/grid_results_MLPBasic_flexibility_power_reduced-nofe_3_seq24_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_MLPBasic_flexibility_power_reduced-nofe_3_seq24_clampTrue.json",
+      "sha256": "296d01a4f560a11587dd40fe81583c612694e9ed37840e5b3ebdac914e3e94d3"
+    },
+    "artifacts/grid/grid_results_MLPBasic_flexibility_power_reduced_3_seq1_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_MLPBasic_flexibility_power_reduced_3_seq1_clampTrue.json",
+      "sha256": "c8673b8ed63fe58b1dfdd9455468d622fa806a0745d8d1deb256f831322f08d4"
+    },
+    "artifacts/grid/grid_results_MLPBasic_flexibility_power_reduced_3_seq24_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_MLPBasic_flexibility_power_reduced_3_seq24_clampTrue.json",
+      "sha256": "77980260a25aea2547f3047bed77274f6dfc5063b09f0da93c57418b0c2fb64c"
+    },
+    "artifacts/grid/grid_results_MLPBasic_loadability_margin_full-nofe_3_seq1_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_MLPBasic_loadability_margin_full-nofe_3_seq1_clampTrue.json",
+      "sha256": "9c07820e3cfbb58c63a52c458e87e92836e0198985ccfa6a1ba355f177c0422c"
+    },
+    "artifacts/grid/grid_results_MLPBasic_loadability_margin_full-nofe_3_seq24_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_MLPBasic_loadability_margin_full-nofe_3_seq24_clampTrue.json",
+      "sha256": "90ccb0d865c91b6d11ab62aee25dc15c183775ce3f9b08481329cacd2079e981"
+    },
+    "artifacts/grid/grid_results_MLPBasic_loadability_margin_full_3_seq1_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_MLPBasic_loadability_margin_full_3_seq1_clampTrue.json",
+      "sha256": "08a556d82dcbe05218ec4569dad9d2a853b2083c9243f8b4b3b6fe4f88b472aa"
+    },
+    "artifacts/grid/grid_results_MLPBasic_loadability_margin_full_3_seq24_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_MLPBasic_loadability_margin_full_3_seq24_clampTrue.json",
+      "sha256": "6c2211038b4861e0a09edc36c2e46685db1d0e41eb8567abcf237b8bc579a099"
+    },
+    "artifacts/grid/grid_results_MLPBasic_loadability_margin_reduced-nofe_3_seq1_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_MLPBasic_loadability_margin_reduced-nofe_3_seq1_clampTrue.json",
+      "sha256": "2ca2d953156fdf18d4c465e94f0695c601d20d87d133a5d38eb2f8dfe1da9343"
+    },
+    "artifacts/grid/grid_results_MLPBasic_loadability_margin_reduced-nofe_3_seq24_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_MLPBasic_loadability_margin_reduced-nofe_3_seq24_clampTrue.json",
+      "sha256": "f7fb7b78b579305521ae5f3af0b6663f0793d36c41f900b7485a587e34ea6af6"
+    },
+    "artifacts/grid/grid_results_MLPBasic_loadability_margin_reduced_3_seq1_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_MLPBasic_loadability_margin_reduced_3_seq1_clampTrue.json",
+      "sha256": "977b00390e70d96398bc5528a00fe2753131013906efda3167a765de1301746c"
+    },
+    "artifacts/grid/grid_results_MLPBasic_loadability_margin_reduced_3_seq24_clampTrue.json": {
+      "source": "results/MCC3/results-new/grid_results_MLPBasic_loadability_margin_reduced_3_seq24_clampTrue.json",
+      "sha256": "d729634016ef805d71236773fd6abbb9ed54217b0277741fabefa000adb52457"
+    },
+    "artifacts/timings/physical.csv": {
+      "source": "results/physical_test_benchmark/20261105T084121Z_cplex_w4/timings.csv",
+      "sha256": "9b8a301e39bb224029d19ae6efd427bc2568f8ac99330b72db6d70021cb446f7"
+    }
+  },
+  "paper_sha256": "c931b9a6cddad2aaca18b0fccab8e748f8ead1e854d9b7acfe99691176f8bd27",
+  "original_timing_database_sha256": "d16a4bb2e612d94b8f2de2c7b1a15de382b89a997ec94d1726cc7bedf0f2ab49",
+  "bundled_sha256": {
+    "data/networks.zip": "29c22bfeb3771a721c4a12042f408b31596a833e57f48ed33852c66ea8311841",
+    "data/split.json": "151ad6844baba6cfd37619f86843393881183f4a670ba0042422df0b008fe4fd",
+    "artifacts/timings/metadata.json": "df27288a610de81d7cf8f81a50ff3a9f14977f99201b3c484c0eba73b65dbbc2",
+    "artifacts/timings/neural.csv": "c678ff9629f8850dd549a6fc4e6de0c7890eed0503030c00a4ae9f07efbf9556",
+    "artifacts/timings/physical.csv": "9b8a301e39bb224029d19ae6efd427bc2568f8ac99330b72db6d70021cb446f7",
+    "artifacts/timings/preprocessing.csv": "19d2179826935afe7570326404750d4c4592eba4f442d34482af0bffad1ac494"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "model_type": "MLPBasic",
+  "tag": "MLPBasic_flexibility_power_reduced_3_seq1_clampTrue",
+  "cfg": {
+    "batch_size": 64,
+    "num_epochs": 2500,
+    "lr": 0.001,
+    "early_stop_patience": 50,
+    "clamp_spp": true,
+    "dropout": 0.3,
+    "conv_type": "gine",
+    "readout_fun": "mean",
+    "batch_norm": true,
+    "model_type": "MLPBasic",
+    "mlp_layers": 3,
+    "num_gnn_layers": null,
+    "hidden_dim": 128,
+    "seq_len": 1,
+    "node_feat_set": "reduced",
+    "target_key": "flexibility_power",
+    "data_dir": "../datasets/output_optiflexMC_networkReduced_flexibilityDefault_baselineIncluded/",
+    "use_flexibility": true,
+    "non_zero_weight": 1,
+    "target": "flexibility"
+  },
+  "target": "flexibility",
+  "node_feat_set": "reduced",
+  "seq_len": 1,
+  "clamp_spp": true,
+  "mean_val": 0.004285980315061431,
+  "std_val": 1.9961460060367566e-06,
+  "mean_test": 0.0022478009803987647,
+  "std_test": 6.604769450357015e-06,
+  "run_val_losses": [
+    0.00428871990809758,
+    0.004285200324285391,
+    0.004284020712801321
+  ],
+  "run_test_losses": [
+    0.002239243752014164,
+    0.0022553222556925207,
+    0.0022488369334896095
+  ],
+  "metrics": {
+    "flexibility_power": {
+      "node_mae_mean": 0.048916553457578026,
+      "node_mae_std": 0.00044717286703078264,
+      "node_rmse_mean": 0.2153101364771525,
+      "node_rmse_std": 0.00012156059845666754,
+      "global_r2_mean": 0.7249879240989685,
+      "global_r2_std": 0.0006595046002697783,
+      "global_mse_mean": 0.07414332280556361,
+      "global_mse_std": 0.00017779740484708282,
+      "global_corr_mean": 0.8579056547067815,
+      "global_corr_std": 0.00023763696647080776
+    }
+  },
+  "metrics_per_run": [
+    {
+      "flexibility_power": {
+        "node_mae": 0.04830653965473175,
+        "node_rmse": 0.2152182012796402,
+        "global_r2": 0.724103569984436,
+        "global_mse": 0.0743817389011383,
+        "global_corr": 0.8582413404819397
+      }
+    },
+    {
+      "flexibility_power": {
+        "node_mae": 0.04907713830471039,
+        "node_rmse": 0.2152303010225296,
+        "global_r2": 0.7256867289543152,
+        "global_mse": 0.07395493239164352,
+        "global_corr": 0.8577517145893424
+      }
+    },
+    {
+      "flexibility_power": {
+        "node_mae": 0.04936598241329193,
+        "node_rmse": 0.21548190712928772,
+        "global_r2": 0.7251734733581543,
+        "global_mse": 0.074093297123909,
+        "global_corr": 0.8577239090490627
+      }
+    }
+  ]
+}

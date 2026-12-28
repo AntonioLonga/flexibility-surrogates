@@ -1,0 +1,15 @@
+table,target,model,inputs,paper_mse,paper_r2,paper_corr
+2,flexibility_power,FirstEstimate,computed_fe,0.1,0.627,0.836
+2,flexibility_power,MLPBasic,computed_fe,0.024,0.912,0.957
+2,flexibility_power,GNNOnly,computed_fe,0.017,0.938,0.969
+2,loadability_margin,FirstEstimate,computed_fe,0.246,0.887,0.967
+2,loadability_margin,MLPBasic,computed_fe,0.123,0.943,0.972
+2,loadability_margin,GNNOnly,computed_fe,0.072,0.967,0.983
+4,flexibility_power_fe,MLPBasic,no_fe,0.045,0.536,0.733
+4,flexibility_power_fe,GNNOnly,no_fe,0.023,0.76,0.872
+4,loadability_margin_fe,MLPBasic,no_fe,0.683,0.689,0.838
+4,loadability_margin_fe,GNNOnly,no_fe,0.205,0.907,0.953
+5,flexibility_power,MLPBasic,predicted_fe,0.137,0.493,0.705
+5,flexibility_power,GNNOnly,predicted_fe,0.087,0.679,0.828
+5,loadability_margin,MLPBasic,predicted_fe,0.75,0.655,0.811
+5,loadability_margin,GNNOnly,predicted_fe,0.239,0.89,0.944

@@ -1,0 +1,87 @@
+{
+  "model_type": "GNNOnly",
+  "tag": "GNNOnly_flexibility_power_reduced-nofe_1_seq24_clampTrue",
+  "cfg": {
+    "batch_size": 64,
+    "num_epochs": 2500,
+    "lr": 0.001,
+    "early_stop_patience": 50,
+    "clamp_spp": true,
+    "dropout": 0.3,
+    "conv_type": "gine",
+    "readout_fun": "mean",
+    "batch_norm": true,
+    "model_type": "GNNOnly",
+    "num_gnn_layers": 2,
+    "mlp_layers": 1,
+    "hidden_dim": 128,
+    "seq_len": 24,
+    "node_feat_set": "reduced-nofe",
+    "target_key": "flexibility_power",
+    "data_dir": "../datasets/output_optiflexMC_networkReduced_flexibilityDefault_baselineIncluded/",
+    "use_flexibility": true,
+    "non_zero_weight": 1,
+    "target": "flexibility"
+  },
+  "target": "flexibility",
+  "node_feat_set": "reduced-nofe",
+  "seq_len": 24,
+  "clamp_spp": true,
+  "mean_val": 0.004479409073523823,
+  "std_val": 7.018638138343408e-05,
+  "mean_test": 0.00321802270177397,
+  "std_test": 5.342737042816008e-05,
+  "run_val_losses": [
+    0.004578013438731432,
+    0.004420254146680236,
+    0.004439959635159799
+  ],
+  "run_test_losses": [
+    0.0031959874655253123,
+    0.0032916307515863863,
+    0.0031664498882102115
+  ],
+  "metrics": {
+    "flexibility_power": {
+      "node_mae_mean": 0.0914605384071668,
+      "node_mae_std": 0.0008935578034244869,
+      "node_rmse_mean": 0.2914145191510518,
+      "node_rmse_std": 0.005909379208630138,
+      "global_r2_mean": 0.6159578959147135,
+      "global_r2_std": 0.02614304655622175,
+      "global_mse_mean": 0.10353784759839375,
+      "global_mse_std": 0.007048175557344193,
+      "global_corr_mean": 0.7925726839015116,
+      "global_corr_std": 0.014997696043053807
+    }
+  },
+  "metrics_per_run": [
+    {
+      "flexibility_power": {
+        "node_mae": 0.09269610792398453,
+        "node_rmse": 0.2954905927181244,
+        "global_r2": 0.595425546169281,
+        "global_mse": 0.10907337814569473,
+        "global_corr": 0.7830583082505879
+      }
+    },
+    {
+      "flexibility_power": {
+        "node_mae": 0.09061320126056671,
+        "node_rmse": 0.2956947386264801,
+        "global_r2": 0.5995969176292419,
+        "global_mse": 0.10794877260923386,
+        "global_corr": 0.7809133001640804
+      }
+    },
+    {
+      "flexibility_power": {
+        "node_mae": 0.09107230603694916,
+        "node_rmse": 0.283058226108551,
+        "global_r2": 0.6528512239456177,
+        "global_mse": 0.09359139204025269,
+        "global_corr": 0.8137464432898661
+      }
+    }
+  ]
+}
